@@ -17,6 +17,7 @@ npx skills add dr-glasdou/skills --skill semantic-commit
 npx skills add dr-glasdou/skills --skill spec
 npx skills add dr-glasdou/skills --skill spec-impl
 npx skills add dr-glasdou/skills --skill slim-agents-md
+npx skills add dr-glasdou/skills --skill k8s-secrets
 ```
 
 ## Included skills
@@ -27,16 +28,25 @@ npx skills add dr-glasdou/skills --skill slim-agents-md
 - `slim-agents-md` — rewrites `AGENTS.md` / similar always-on files into short conventions to save context tokens.
 - `user-story-builder` — structured user stories with acceptance criteria and tasks (`user-history/`).
 - `yaak-test-logging` — persists Yaak MCP HTTP exchanges to auditable log files.
+- `k8s-secrets` — update k8s secret env files and rollout-restart the matching Deployment.
 
-## OpenCode
+## Oh My Pi (omp) / Pi
 
-OpenCode loads installed skills on demand via the `skill` tool; it does **not** auto-fetch skills from skills.sh. To use these skills:
+Oh My Pi loads project skills from `.agents/skills/` (and restores them from `skills-lock.json`). Install:
 
 ```sh
-npx skills add dr-glasdou/skills --agent opencode
+npx skills add dr-glasdou/skills
+# or one skill:
+npx skills add dr-glasdou/skills --skill k8s-secrets
 ```
 
-Then restart OpenCode so it picks up the new files under `.agents/skills/`. Invoke a skill with its name (`spec`, `spec-impl`, `semantic-commit`, `slim-agents-md`); arguments are referenced as `$ARGUMENTS` inside the skill body.
+For the Pi coding agent (`.pi/skills/` / `~/.pi/agent/skills/`):
+
+```sh
+npx skills add dr-glasdou/skills --agent pi
+```
+
+Restart the session so new skills are picked up. Matching skills activate from their `description` frontmatter; invoke by name when needed (`k8s-secrets`, `semantic-commit`, …).
 
 ## License
 

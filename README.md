@@ -18,6 +18,7 @@ npx skills add dr-glasdou/skills --skill spec
 npx skills add dr-glasdou/skills --skill spec-impl
 npx skills add dr-glasdou/skills --skill slim-agents-md
 npx skills add dr-glasdou/skills --skill k8s-secrets
+npx skills add dr-glasdou/skills --skill k8s-logs
 ```
 
 ## Included skills
@@ -29,6 +30,7 @@ npx skills add dr-glasdou/skills --skill k8s-secrets
 - `user-story-builder` — structured user stories with acceptance criteria and tasks (`user-history/`).
 - `yaak-test-logging` — persists Yaak MCP HTTP exchanges to auditable log files.
 - `k8s-secrets` — update k8s secret env files and rollout-restart the matching Deployment.
+- `k8s-logs` — follow stg/prod pod/deployment logs via `make logs`.
 
 ## Oh My Pi (omp) / Pi
 

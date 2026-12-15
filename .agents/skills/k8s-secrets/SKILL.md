@@ -114,7 +114,7 @@ The template defines which keys exist. The env file holds the values. Always der
 - Commands run and success/failure
 - Per-workload rollout status
 - Follow-ups (e.g. user still must fill `KEY_X`; `.bak` file left locally)
-- Next: offer the `k8s-logs` post-restart check (same context, namespace, and workloads) to confirm the new pods started cleanly.
+- Next: run `k8s-logs` post-restart check (same context, namespace, workloads) to catch missing or invalid keys.
 
 ## Per-repo mapping (resolve, don't assume)
 

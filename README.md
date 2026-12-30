@@ -24,25 +24,48 @@ Built around simplicity, autonomy, lean context, and verified results.
 Install from the collection:
 
 ```sh
-npx skills add dr-glasdou/skills
+bunx skills add dr-glasdou/skills
 ```
 
 Install globally:
 
 ```sh
-npx skills add dr-glasdou/skills -g
+bunx skills add dr-glasdou/skills -g
 ```
 
 Install a specific skill:
 
 ```sh
-npx skills add dr-glasdou/skills --skill semantic-commit
+bunx skills add dr-glasdou/skills --skill semantic-commit
 ```
 
 Install for a specific coding agent:
 
 ```sh
-npx skills add dr-glasdou/skills --agent pi
+bunx skills add dr-glasdou/skills --agent pi
+```
+
+### Install a stack-specific set
+
+For a NestJS project, install everything except the Angular, Flutter, Go, and Kotlin skills:
+
+```sh
+bunx skills add dr-glasdou/skills --skill '*' \
+  --exclude angular flutter go kotlin
+```
+
+Reuse this command in a project template or setup script. Add `--agent codex`
+(or another agent ID) to skip the agent picker. Use an explicit `--skill` list
+instead if new skills should be opt-in.
+
+### Restore skills for a different agent
+
+Keep `skills-lock.json` in Git to restore the same project skills without
+selecting them again. For example, when switching to Codex:
+
+```sh
+bunx skills install --agent codex --dry-run
+bunx skills install --agent codex
 ```
 
 ## Skills
